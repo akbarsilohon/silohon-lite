@@ -1,0 +1,120 @@
+.slt_container{
+    width: 100%;
+    max-width: 900px;
+    margin: 2rem auto;
+}
+.slt_panel{
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    height: auto;
+}
+.slt_header{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 30px;
+    background: linear-gradient(135deg, #7028E8 0%, #42119A 100%);
+}
+.slt_image{
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+.slt_header_info{
+    display: flex;
+    flex-direction: column;
+}
+.slt_name{
+    font-size: 30px;
+    color: #fff;
+    font-weight: 600;
+    letter-spacing: -.3px;
+}
+.slt_muted{
+    font-size: 13px;
+    color: #888;
+    font-weight: 600;
+}
+.slt_body{
+    padding: 20px;
+}
+
+.slt_section{
+    margin-bottom: 25px;
+}
+
+.slt_section h2{
+    font-size: 18px;
+    margin: 0 0 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.slt_field{
+    margin-bottom: 25px;
+}
+
+.slt_field > label{
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.slt_logo_control{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.slt_logo_preview{
+    width: 180px;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.slt_logo_preview img{
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.slt_logo_actions{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.slt_field .description{
+    color: #888;
+    margin-top: 8px;
+}
+
+.slt_footer{
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.slt_footer .button-primary{
+    background: #7028E8;
+    border-color: #7028E8;
+}
+
+.slt_footer .button-primary:hover{
+    background: #42119A;
+    border-color: #42119A;
+}
