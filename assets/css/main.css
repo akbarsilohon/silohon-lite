@@ -1,0 +1,175 @@
+:root{
+    --slt-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --slt-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+*, *::after, *::before{
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+    box-sizing: border-box;
+}
+body{
+    font-family: var(--slt-font);
+    overflow-x: hidden;
+    color: #000;
+    background-color: #fff;
+    font-size: 16px;
+}
+.fast_header{
+    width: 100%;
+    padding: 15px 0 10px 0;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+.slt_inner{
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.slt_home{
+    text-decoration: none;
+    width: max-content;
+}
+.slt_logo{
+    height: 30px;
+    width: auto;
+}
+.menu_open{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 8px;
+    background-color: transparent;
+    border: none;
+}
+.menu_open svg{
+    fill: var(--slt-main-color);
+    transition: transform .3s ease;
+}
+.menu_open:hover svg{
+    transform: scale(1.1);
+}
+.slt_flexbox{
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    max-width: 350px;
+    height: 100%;
+    background: #fff;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 20px rgba(0,0,0,.15);
+    transform: translateX(110%);
+    transition: transform .3s ease;
+    visibility: hidden;
+}
+.slt_flexbox.active{
+    transform: translateX(0);
+    visibility: visible;
+}
+.slt_flexheader{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+    background: var(--slt-main-color);
+}
+.slt_flx_hm{
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.menu_close{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 5px;
+    background-color: transparent;
+    border: none;
+}
+.menu_close svg{
+    fill: #fff;
+}
+.slt_flxbody{
+    padding: 20px;
+    overflow-y: auto;
+    flex: 1;
+}
+.slt_global_search{
+    width: 100%;
+    margin-bottom: 25px;
+}
+.slt_search{
+    display: flex;
+    width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    overflow: hidden;
+}
+.slt_search_input{
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 0;
+    outline: none;
+    font-family: var(--slt-font);
+    font-size: 14px;
+}
+.slt_search_submit{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10px;
+    border: 0;
+    background: var(--slt-main-color);
+    cursor: pointer;
+}
+.slt_search_submit svg{
+    fill: #fff;
+}
+.flexMenu{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.flexMenu li{
+    list-style: none;
+    border-bottom: 1px solid #eee;
+}
+.flexMenu li a{
+    display: block;
+    padding: 13px 5px;
+    color: #222;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+.flexMenu li a:hover{
+    color: var(--slt-main-color);
+}
+.flexMenu li.current-menu-item > a{
+    color: var(--slt-main-color);
+    font-weight: 700;
+}
+.slt_overlay{
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.5);
+    z-index: 9998;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease, visibility .3s ease;
+}
+.slt_overlay.active{
+    opacity: 1;
+    visibility: visible;
+}

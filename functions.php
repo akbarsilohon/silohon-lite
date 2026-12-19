@@ -18,3 +18,5 @@ if(is_admin()){
 }
 
 require_once 'func/enqueue.php';
+require_once 'func/theme.php';
+require_once 'func/unregister.php';

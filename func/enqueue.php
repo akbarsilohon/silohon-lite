@@ -42,3 +42,34 @@ add_action('admin_enqueue_scripts', function(){
         );
     }
 });
+
+add_action('wp_enqueue_scripts', function(){
+    wp_enqueue_style( 
+        'slt-main-css', 
+        SLT_URL . '/assets/css/main.css', 
+        array(), 
+        fileatime(SLT_DIR . '/assets/css/main.css'), 
+        'all' 
+    );
+
+    wp_enqueue_script( 
+        'slt-main-js', 
+        SLT_URL . '/assets/js/main.js', 
+        array(), 
+        fileatime( SLT_DIR . '/assets/js/main.js'), 
+        true
+    );
+});
+
+
+add_action('wp_head', function(){
+    $option = get_option('slt', []);
+    $main_color = !empty($option['main_color']) ? $option['main_color'] : '#7028E8';
+    ?>
+    <style>
+        :root{
+            --slt-main-color: <?php echo esc_attr($main_color); ?>;
+        }
+    </style>
+    <?php
+}, 1);
