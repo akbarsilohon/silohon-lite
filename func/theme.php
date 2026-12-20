@@ -46,9 +46,9 @@ function slt_generate_thumbnail( $id, $size, $class, $loading ){
         preg_match('/<img.+src=[\'"]([^\'"]+)[\'"].*>/i', $getContent, $cover);
 
         if(!empty($cover[1])){
-            $thumbnail .= '<img width="350" height="300" src="'. esc_url(SLT_URL) .'" data-src="'. $cover[1] .'" class="'. $class .'" alt="'.get_the_title($id).'" loading="'.$loading.'"/>';
+            $thumbnail .= '<img width="350" height="300" src="'. esc_url(SLT_LOAD) .'" data-src="'. $cover[1] .'" class="'. $class .'" alt="'.get_the_title($id).'" loading="'.$loading.'"/>';
         } else {
-            $thumbnail .= '<img src="'. esc_url(SLT_URL) .'" alt="'. get_the_title($id) .'" class="'. $class .'" width="480" height="270" />';
+            $thumbnail .= '<img src="'. esc_url(SLT_LOAD) .'" alt="'. get_the_title($id) .'" class="'. $class .'" width="480" height="270" />';
         }
     }
 
@@ -103,3 +103,25 @@ add_filter('excerpt_more', function(){
 add_filter('excerpt_length', function(){
     return 20;
 });
+
+// Replace image for lazyload ============
+add_filter( 'the_content', 'lazy_load_conten_img' );
+add_filter( 'widget_text', 'lazy_load_conten_img' );
+
+add_filter( 'wp_get_attachment_image_attributes', 'slt_img_attchment_attributes', 10, 2 );
+
+function lazy_load_conten_img( $content ){
+    $content = preg_replace( '/(<img.+?)(src)(\s*=\s*["\']([^"\']*)["\'])/i', '$1data-$2$3', $content );
+    return $content;
+}
+
+function slt_img_attchment_attributes( $atts, $attachment ){
+    $atts[ 'data-src' ] = $atts[ 'src' ];
+    $atts[ 'src' ] = SLT_LOAD;
+
+    if( isset( $atts[ 'srcset' ])){
+        unset( $atts[ 'srcset' ] );
+    }
+
+    return $atts;
+}

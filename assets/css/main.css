@@ -472,6 +472,96 @@ a{
 ._404_button:hover{
     background:var(--slt-main-color);
 }
+
+/* Nothing posts */
+.box_tanpa_posts{
+    width:100%;
+    min-height:300px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px 20px;
+    box-sizing:border-box;
+}
+.slt_box_icon{
+    width:60px;
+    height:60px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#f3e8ff;
+    color:var(--slt-main-color);
+    border-radius:50%;
+    margin-bottom:20px;
+}
+.slt_box_icon svg{
+    width:24px;
+    height:24px;
+    fill:currentColor;
+}
+.slt_notingpost_title{
+    font-size:24px;
+    font-weight:700;
+    color:#222;
+    margin:0 0 12px;
+}
+.slt_nothing_p{
+    font-size:15px;
+    line-height:1.6;
+    color:#666;
+    margin:0;
+    overflow-wrap:anywhere;
+}
+
+
+/* Search Box */
+.slt_search_box{
+    width:100%;
+    margin:2rem 0 1rem;
+    box-sizing:border-box;
+}
+.slt_search_form{
+    width:100%;
+    max-width:500px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+.slt_search_input{
+    width:100%;
+    min-width:0;
+    height:42px;
+    padding:0 14px;
+    border:1px solid #ddd;
+    border-radius:6px;
+    outline:none;
+    font-size:14px;
+    box-sizing:border-box;
+}
+.slt_search_input:focus{
+    border-color:var(--slt-main-color);
+}
+.slt_search_button{
+    height:42px;
+    padding:0 18px;
+    border:0;
+    border-radius:6px;
+    background:var(--slt-main-color);
+    color:#fff;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    white-space:nowrap;
+    transition:background .2s ease;
+}
+.slt_search_button:hover{
+    background:var(--slt-main-color);
+}
+
+
+
 @media(max-width:600px){
     ._404_title{
         font-size:90px;
@@ -496,5 +586,11 @@ a{
     }
     .slt_first_cat{
         display: none;
+    }
+    .slt_search_form{
+        gap:8px;
+    }
+    .slt_search_button{
+        padding:0 14px;
     }
 }

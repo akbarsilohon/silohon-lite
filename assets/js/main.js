@@ -31,3 +31,27 @@ document.addEventListener('DOMContentLoaded', function(){
         }
     });
 });
+
+
+const images = document.querySelectorAll('[data-src]');
+if(images.length > 0){
+    function preloadImage(e){
+        let t = e.getAttribute('data-src');
+        t && (e.src = t);
+    }
+
+    const imgOptions = {
+        threshold: 0,
+        rootMargin: '0px 0px -150px 0px'
+    };
+
+    imgObserver = new IntersectionObserver(((e,t) => {
+        e.forEach((e => {
+            e.isIntersecting && (preloadImage(e.target), t.unobserve(e.target));
+        }));
+    }), imgOptions);
+
+    images.forEach((e => {
+        imgObserver.observe(e);
+    }));
+}
