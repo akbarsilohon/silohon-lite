@@ -105,23 +105,25 @@ add_filter('excerpt_length', function(){
 });
 
 // Replace image for lazyload ============
-add_filter( 'the_content', 'lazy_load_conten_img' );
-add_filter( 'widget_text', 'lazy_load_conten_img' );
-
-add_filter( 'wp_get_attachment_image_attributes', 'slt_img_attchment_attributes', 10, 2 );
-
-function lazy_load_conten_img( $content ){
-    $content = preg_replace( '/(<img.+?)(src)(\s*=\s*["\']([^"\']*)["\'])/i', '$1data-$2$3', $content );
-    return $content;
-}
-
-function slt_img_attchment_attributes( $atts, $attachment ){
-    $atts[ 'data-src' ] = $atts[ 'src' ];
-    $atts[ 'src' ] = SLT_LOAD;
-
-    if( isset( $atts[ 'srcset' ])){
-        unset( $atts[ 'srcset' ] );
+if(!is_admin()){
+    add_filter( 'the_content', 'lazy_load_conten_img' );
+    add_filter( 'widget_text', 'lazy_load_conten_img' );
+    
+    add_filter( 'wp_get_attachment_image_attributes', 'slt_img_attchment_attributes', 10, 2 );
+    
+    function lazy_load_conten_img( $content ){
+        $content = preg_replace( '/(<img.+?)(src)(\s*=\s*["\']([^"\']*)["\'])/i', '$1data-$2$3', $content );
+        return $content;
     }
-
-    return $atts;
+    
+    function slt_img_attchment_attributes( $atts, $attachment ){
+        $atts[ 'data-src' ] = $atts[ 'src' ];
+        $atts[ 'src' ] = SLT_LOAD;
+    
+        if( isset( $atts[ 'srcset' ])){
+            unset( $atts[ 'srcset' ] );
+        }
+    
+        return $atts;
+    }
 }
