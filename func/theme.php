@@ -25,3 +25,81 @@ add_action('after_setup_theme', function(){
         )
     );
 });
+
+
+// Generate Post Thumbnail -------------------
+function slt_generate_thumbnail( $id, $size, $class, $loading ){
+    $thumbnail = '';
+    if( has_post_thumbnail( $id )){
+        $thumbnail .= get_the_post_thumbnail( 
+            $id,
+            $size,
+            array(
+                'class'         =>  $class,
+                'loading'       =>  $loading
+            )
+        );
+    } else {
+        $getContent = get_the_content( null, false, $id );
+        $cover = '';
+
+        preg_match('/<img.+src=[\'"]([^\'"]+)[\'"].*>/i', $getContent, $cover);
+
+        if(!empty($cover[1])){
+            $thumbnail .= '<img width="350" height="300" src="'. esc_url(SLT_URL) .'" data-src="'. $cover[1] .'" class="'. $class .'" alt="'.get_the_title($id).'" loading="'.$loading.'"/>';
+        } else {
+            $thumbnail .= '<img src="'. esc_url(SLT_URL) .'" alt="'. get_the_title($id) .'" class="'. $class .'" width="480" height="270" />';
+        }
+    }
+
+    return $thumbnail;
+}
+
+// Kategori dengan link
+function slt_cat_link( $class ){
+    $categories = get_the_category();
+    $sparator = ', ';
+    $output = '';
+    $i = 1;
+
+    if(!empty($categories)){
+        foreach( $categories as $category ){
+            if( $i > 1 ){
+                $output .= $sparator;
+            }
+
+            $output = '<a class="'. $class .'" href="' . esc_url( get_category_link( $category->term_id ) ) . '" title="'. esc_html( $category->name ) .'">' . esc_html( $category->name ) . '</a>';
+        }
+    }
+
+    echo $output;
+}
+
+// Kategori tanpa link
+function slt_cat_no_link(){
+    $categories = get_the_category();
+    $sparator = ', ';
+    $output = '';
+    $i = 1;
+
+    if(!empty($categories)){
+        foreach( $categories as $category ){
+            if( $i > 1 ){
+                $output .= $sparator;
+            }
+
+            $output = esc_html( $category->name );
+        }
+    }
+
+    echo $output;
+}
+
+// Excerpt more 
+add_filter('excerpt_more', function(){
+    return '...';
+});
+
+add_filter('excerpt_length', function(){
+    return 20;
+});

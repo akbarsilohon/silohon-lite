@@ -12,6 +12,7 @@
 define('SLT_NAME', 'Silohon Lite');
 define('SLT_DIR', get_template_directory());
 define('SLT_URL', get_template_directory_uri());
+define('SLT_LOAD', SLT_URL . '/assets/image/lazy.webp');
 
 if(is_admin()){
     require_once 'admin/index.php';
