@@ -573,7 +573,6 @@ a{
 }
 .sltSingular{
     width: 100%;
-    margin-bottom: 1.5rem;
 }
 .slt_singularheader{
     display: flex;
@@ -661,7 +660,6 @@ a.slsUthUri{
 }
 .slt_singular_content{
     display: block;
-    margin-bottom: 10px;
     max-width: 100%;
 }
 .slt_singular_content p {
@@ -790,6 +788,66 @@ a.slsUthUri{
     height: auto;
     border-radius: 8px;
     margin: 0 auto;
+}
+.slt_singulartags{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.slt_singtag{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--slt-main-color);
+    padding: 6px 15px;
+    border-radius: 5px;
+    border: 1px solid var(--slt-main-color);
+}
+.slt_singtag svg{
+    width: 11px;
+    height: 11px;
+    fill: var(--slt-main-color);
+}
+.slt_rofidanwage{
+    display: block;
+    margin-bottom: 1rem;
+}
+.slt_rofisugeh{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+.slt_rofi_keluarnegeri{
+    display: flex;
+    flex-direction: column;
+}
+.slt_rofingocok{
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+.slt_rofiin{
+    transition: ease-in-out 0.3s;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+.slt_rofingocok:hover .slt_rofiin{
+    transform: scale(1.05);
+}
+.slt_jaloksugih{
+    color: #000;
+    transition: ease-in-out 0.3s;
+}
+.slt_wajib_zakat{
+    font-size: 16px;
+}
+.slt_jaloksugih:hover{
+    color: var(--slt-main-color);
 }
 
 
